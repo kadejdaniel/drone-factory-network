@@ -206,6 +206,9 @@ Interfejs ASA w stronę EDGE ma nazwę `outside` (security-level 0).
 <details>
 <summary><b>Plan portów na switchach dostępowych</b></summary>
 
+W Packet Tracerze jest po jednym access poincie na switch (na pierwszym porcie AP), pozostałe porty AP są przygotowane pod docelowe 13 sztuk.
+
+
 **ACC-OFFICE** (zarządzanie 10.0.99.4)
 
 | Porty | Do czego | VLAN |
@@ -274,16 +277,16 @@ Oba EDGE mają trasę domyślną do swojego operatora i ogłaszają ją w OSPF (
 - **DNS:** domena `dronefactory.local`, wpisy m.in. `server1`, `server2`, `portal`.
 - **HTTPS:** portal firmowy na Server2. Stąd Produkcja pobiera też firmware (strona do pobrania). Nie ma HTTP ani FTP, tylko szyfrowane HTTPS.
 - **NTP:** Server2 jest źródłem czasu dla switchy, routerów i firewalli. Wspólny czas jest potrzebny, żeby logi z różnych urządzeń dało się ze sobą porównać.
-- **Syslog:** urządzenia sieciowe wysyłają logi na Server2 (`logging host`). <!-- TODO: zweryfikować po wdrożeniu -->
+- **Syslog:** urządzenia sieciowe wysyłają logi na Server2 (`logging host`).
 
 ## Bezpieczeństwo
 
 **Firewalle ASA.** Interfejs w stronę EDGE (`outside`) ma security-level 0, interfejsy w stronę CORE (`core1`, `core2`) mają 100. Ruch z wewnątrz na zewnątrz jest przepuszczany, a odpowiedzi wracają dzięki inspekcji stanowej. Ruch z zewnątrz, który nie jest odpowiedzią, jest blokowany. Dodatkowe reguły:
-- Produkcja (VLAN 70) i Testy (VLAN 50) mogą wyjść do internetu tylko na HTTPS (TCP 443) i DNS (53). <!-- TODO: zweryfikować po wdrożeniu -->
-- Routery EDGE są po stronie `outside`, więc mają osobny wyjątek do Server2 na UDP 123 (NTP) i UDP 514 (Syslog). <!-- TODO: zweryfikować po wdrożeniu -->
-- Logowanie na ASA przez SSH tylko z VLAN-u IT, ustawione hasło enable. <!-- TODO: zweryfikować po wdrożeniu -->
+- Produkcja (VLAN 70) i Testy (VLAN 50) mogą wyjść do internetu tylko na HTTPS (TCP 443) i DNS (53).
+- Routery EDGE są po stronie `outside`, więc mają osobny wyjątek do Server2 na UDP 123 (NTP) i UDP 514 (Syslog).
+- Logowanie na ASA przez SSH tylko z VLAN-u IT, ustawione hasło enable.
 
-**ACL między działami** (na SVI na obu CORE), według macierzy dostępu: <!-- TODO: zweryfikować po wdrożeniu -->
+**ACL między działami** (na SVI na obu CORE), według macierzy dostępu:
 - ruch między działami jest domyślnie zablokowany,
 - każdy dział ma dostęp do serwerów w VLAN 100 (DHCP, DNS, portal),
 - IT (VLAN 60) ma dostęp wszędzie,
@@ -298,10 +301,8 @@ Oba EDGE mają trasę domyślną do swojego operatora i ogłaszają ją w OSPF (
 - Osobny VLAN 99 do zarządzania.
 - Native VLAN 997 na trunkach, a na trunkach tylko potrzebne VLAN-y.
 - Nieużywane porty w VLAN 999 i wyłączone (na CORE także porty Gi1/1/1-4).
-- PortFast i BPDU Guard na portach do komputerów. <!-- TODO: zweryfikować po wdrożeniu -->
-- Port-security na portach dostępowych. <!-- TODO: zweryfikować po wdrożeniu -->
-- CDP wyłączony na portach do użytkowników i w stronę operatorów. <!-- TODO: zweryfikować po wdrożeniu -->
-
+- PortFast i BPDU Guard na portach do komputerów.
+- Port-security na portach dostępowych.
+- CDP wyłączony na portach do użytkowników i w stronę operatorów.
 
 ---
-

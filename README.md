@@ -3,7 +3,7 @@
 Projekt sieci dla fikcyjnej firmy produkującej drony, zbudowany w Cisco Packet Tracer: model collapsed core z dwoma rdzeniami L3, firewalle ASA, OSPF i dwóch operatorów internetu.
 
 ![Packet Tracer](https://img.shields.io/badge/Cisco-Packet%20Tracer-1BA0D7?logo=cisco&logoColor=white)
-<!-- TODO: dodać badge status-ukończony po dokończeniu ACL, reguł ASA i Sysloga -->
+
 
 ## Spis treści
 
@@ -17,7 +17,6 @@ Projekt sieci dla fikcyjnej firmy produkującej drony, zbudowany w Cisco Packet 
 8. [Routing i dostęp do internetu](#routing-i-dostęp-do-internetu)
 9. [Usługi serwerowe](#usługi-serwerowe)
 10. [Bezpieczeństwo](#bezpieczeństwo)
-11. [Jak uruchomić projekt](#jak-uruchomić-projekt)
 
 ---
 
@@ -207,10 +206,6 @@ Interfejs ASA w stronę EDGE ma nazwę `outside` (security-level 0).
 <details>
 <summary><b>Plan portów na switchach dostępowych</b></summary>
 
-W Packet Tracerze jest po jednym access poincie na switch (na pierwszym porcie AP), pozostałe porty AP są przygotowane pod docelowe 13 sztuk.
-
-<!-- sprawdzić: numery portów AP (dobrane jako kolejne wolne porty) -->
-
 **ACC-OFFICE** (zarządzanie 10.0.99.4)
 
 | Porty | Do czego | VLAN |
@@ -296,7 +291,7 @@ Oba EDGE mają trasę domyślną do swojego operatora i ogłaszają ją w OSPF (
 - Wi-Fi pracowników (VLAN 110) nie ma dostępu do zarządzania (VLAN 99), Produkcji i R&D,
 - do sprzętu sieciowego (SSH) można się zalogować tylko z VLAN-u IT (`access-class` na liniach VTY).
 
-<!-- TODO: dodać tabelę macierzy dostępu (dział x dział) po wdrożeniu ACL -->
+
 
 **Switche.**
 - SSH v2 z lokalnym kontem, bez Telnetu.

@@ -54,9 +54,17 @@ Celem projektu jest sieć, która:
 
 ## Topologia
 
-![Topologia logiczna](docs/01-network_topology.png)
+![Topologia logiczna](docs/01-network_topology_1.png)
 
 *Topologia logiczna: warstwa dostępu, dwa rdzenie L3, firewalle ASA, routery EDGE i dwóch operatorów.*
+
+![VLAN-y na switchach dostępowych](docs/01-network_topology-vlans.png)
+
+*VLAN-y na switchach dostępowych z adresacją i liczbą osób.*
+
+![Legenda topologii](docs/01-network_topology-legend.png)
+
+*Legenda: rodzaje łączy i oznaczenia.*
 
 Każdy firewall ASA jest podłączony do obu CORE, więc awaria jednego CORE nie odcina żadnej ścieżki do internetu.
 
@@ -73,17 +81,41 @@ Budynek ma 50 x 30 m i dwa poziomy.
 - **Piętro:** biura (Zarząd, Księgowość, Sprzedaż, R&D, Testy, IT) i serwerownia nad halą, przy pionie kablowym.
 - **Parter:** hala produkcji, magazyn i serwis.
 
-![Plan budynku z siecią](docs/02-physical-topology.png)
+![Piętro](docs/02-physical-topology-first-floor.png)
 
-*Mapa sieci na planie budynku (piętro i parter): szafy dostępowe, serwerownia, trasy kabli i 13 access pointów.*
+*Piętro: biura, serwerownia, szafy ACC-OFFICE i ACC-RD.*
+
+![Parter](docs/02-physical-topology-ground-floor.png)
+
+*Parter: hala produkcji, magazyn, serwis i szafa ACC-HALL.*
+
+![Połączenia szaf ACC](docs/02-physical-topology-acc-links.png)
+
+*Połączenia szaf ACC z CORE-01 i CORE-02.*
+
+![Pomieszczenia i VLAN-y](docs/02-physical-topology-rooms-vlans.png)
+
+*Pomieszczenia, ich VLAN-y i podsieci.*
+
+![Legenda planu budynku](docs/02-physical-topology-legend.png)
+
+*Legenda planu budynku.*
 
 Każdy switch dostępowy stoi we własnej zamykanej szafie wiszącej 19" przy swojej strefie. Szafa w hali jest szczelna i ma filtr, bo w produkcji jest pył. Wi-Fi dla pracowników to 13 access pointów: 3 w biurach przy ACC-OFFICE (Zarząd, Księgowość, Sprzedaż), 4 przy ACC-RD (IT, Testy, sala i kuchnia, R&D) i 6 przy ACC-HALL (cztery w hali, magazyn, serwis). Okablowanie pionowe idzie z serwerowni do szafy ACC-HALL na parterze, poziome z szaf do gniazd. Wszędzie jest skrętka, a najdłuższy kabel ma około 60 m, więc mieści się w limicie 100 m.
 
 W serwerowni stoi główna szafa rack z CORE-01, CORE-02, firewallami ASA, routerami EDGE, serwerami, patch panelami i UPS-em.
 
-![Szafa rack w serwerowni](docs/03-rack-elevation.png)
+![Widok szafy z przodu](docs/03-rack-elevation_1.png)
 
-*Szafa rack w serwerowni: rozmieszczenie urządzeń i tabela kabli.*
+*Widok szafy z przodu (18U).*
+
+![Kable w szafie](docs/03-rack-elevation-cables.png)
+
+*Kable w szafie: skąd, dokąd i jaka sieć.*
+
+![Legenda szafy](docs/03-rack-elevation-legend.png)
+
+*Legenda: rodzaje kabli i oznaczenia.*
 
 ## Urządzenia
 
